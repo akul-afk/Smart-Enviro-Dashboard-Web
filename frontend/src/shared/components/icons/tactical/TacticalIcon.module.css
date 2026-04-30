@@ -1,0 +1,69 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border: 4px solid #fff;
+  background: #000;
+  transition: all 0.2s ease;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  width: 100%;
+}
+
+.container:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 8px 8px 0px var(--tactical-green, #22C55E);
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border: 4px solid var(--tactical-green, #22C55E);
+  background: #000;
+  margin-bottom: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.container:hover .iconWrapper {
+  border-color: var(--tactical-yellow, #FACC15);
+  background: var(--tactical-green, #22C55E);
+}
+
+.icon {
+  color: var(--tactical-green, #22C55E);
+  transition: color 0.2s ease;
+}
+
+.container:hover .icon {
+  color: #000;
+}
+
+.name {
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-fira-code, monospace);
+}
+
+.categoryBadge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: var(--tactical-red, #EF4444);
+  border: 2px solid #fff;
+  padding: 0.25rem 0.5rem;
+}
+
+.categoryText {
+  font-size: 0.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+}

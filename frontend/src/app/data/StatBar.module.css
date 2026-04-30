@@ -1,0 +1,36 @@
+.statsBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1rem 1.5rem;
+  background: var(--surface-container-low);
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.pillContainer {
+  display: flex;
+  gap: 2rem;
+}
+
+.statPill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  font-family: var(--font-space-grotesk);
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--on-surface-variant);
+}
+
+.value {
+  font-family: var(--font-fira-code);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}

@@ -1,0 +1,326 @@
+.header {
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-fira);
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  letter-spacing: 0.1em;
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--secondary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.backLink:hover {
+  color: #fff;
+  transform: translateX(-4px);
+}
+
+.separator {
+  opacity: 0.3;
+}
+
+.currentPath {
+  color: var(--theme-color, var(--primary));
+  font-weight: 600;
+}
+
+.titleSection {
+  border-left: 4px solid var(--theme-color, var(--primary));
+  padding-left: 1.5rem;
+}
+
+.title {
+  color: #fff;
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  text-shadow: 4px 4px 0px var(--theme-color, var(--primary));
+  font-family: var(--font-space-grotesk);
+  line-height: 1;
+}
+
+
+.titleAccent {
+  color: var(--theme-color, var(--primary));
+  -webkit-text-stroke: 1px var(--theme-color, var(--primary));
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  color: var(--on-surface-variant);
+  max-width: 600px;
+}
+
+.statsRow {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 20px;
+  background: color-mix(in srgb, var(--theme-color, var(--primary)), transparent 95%);
+  border: 1px solid color-mix(in srgb, var(--theme-color, var(--primary)), transparent 90%);
+}
+
+.statLabel {
+  font-family: var(--font-fira);
+  font-size: 10px;
+  color: var(--theme-color, var(--primary));
+  letter-spacing: 0.1em;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ── Grid ── */
+.lessonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 2rem;
+}
+
+.lessonCard {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,0.3);
+}
+
+.lessonCard:hover {
+  border-color: var(--theme-color, var(--primary));
+  box-shadow: 8px 8px 0px 0px var(--theme-color, var(--primary));
+  background: var(--surface-container-high);
+  transform: translate(-4px, -4px);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.difficultyTag {
+  font-family: var(--font-fira);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border: 1px solid;
+  letter-spacing: 0.1em;
+}
+
+.timeTag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-fira);
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}
+
+.cardBody {
+  flex: 1;
+}
+
+.lessonTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1.25rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.objectivesList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.objectiveItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+  line-height: 1.4;
+}
+
+.objDot {
+  width: 6px;
+  height: 6px;
+  background: var(--secondary);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.startBtn {
+  width: 100%;
+}
+
+.indexTag {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  font-family: var(--font-fira);
+  font-size: 40px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+}
+
+/* ── Decorations ── */
+.cardDecoTL, .cardDecoBR {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--outline);
+}
+
+.cardDecoTL {
+  top: 10px;
+  left: 10px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.cardDecoBR {
+  bottom: 10px;
+  right: 10px;
+  border-left: none;
+  border-top: none;
+}
+
+.lessonCard:hover .cardDecoTL,
+.lessonCard:hover .cardDecoBR {
+  border-color: var(--theme-color, var(--primary));
+  width: 12px;
+  height: 12px;
+}
+
+/* ── Loader ── */
+.loaderContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 0;
+  gap: 1.5rem;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid var(--surface-container-high);
+  border-top: 4px solid var(--theme-color, var(--primary));
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ── Empty State ── */
+.emptyState {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  text-align: center;
+  background: var(--surface-container-lowest);
+  border: 1px dashed var(--outline);
+  gap: 1rem;
+}
+
+.emptyIcon {
+  color: var(--outline);
+  opacity: 0.5;
+}
+
+.emptyState h3 {
+  font-size: 1.5rem;
+  color: #fff;
+  letter-spacing: 0.1em;
+}
+
+.emptyState p {
+  color: var(--on-surface-variant);
+  max-width: 400px;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.5rem;
+  }
+  .lessonGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.completedCard {
+  background: color-mix(in srgb, var(--theme-color, var(--primary)), transparent 95%) !important;
+  border-color: var(--theme-color, var(--primary)) !important;
+  box-shadow: 4px 4px 0px 0px color-mix(in srgb, var(--theme-color, var(--primary)), transparent 80%) !important;
+}
+
+.completedCard::after {
+  content: "COMPLETED";
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--theme-color, var(--primary));
+  color: #000;
+  font-family: var(--font-fira);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 4px 10px;
+  letter-spacing: 0.1em;
+  z-index: 2;
+  box-shadow: 2px 2px 0px #000;
+}
+
+.completedCard .lessonTitle {
+  color: var(--theme-color, var(--primary));
+}
+
+.completedCard:hover {
+  box-shadow: 8px 8px 0px 0px var(--theme-color, var(--primary)) !important;
+}

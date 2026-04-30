@@ -1,0 +1,623 @@
+.loadingState {
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  color: var(--outline);
+  font-family: var(--font-fira);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--outline-variant);
+  border-top-color: var(--primary);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorContainer {
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--surface-container-lowest);
+  border: 4px solid var(--error);
+  padding: 48px;
+  text-align: center;
+  box-shadow: 12px 12px 0px 0px var(--error-container);
+}
+
+.errorIcon {
+  color: var(--error);
+  background: rgba(255, 115, 81, 0.1);
+  padding: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--error);
+}
+
+.errorTitle {
+  font-size: 2rem;
+  color: var(--error);
+  font-weight: 900;
+  margin: 0;
+}
+
+.errorText {
+  color: var(--on-surface-variant);
+  font-family: var(--font-fira);
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.retryBtn {
+  margin-top: 12px;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.networkTag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-fira);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 0.75rem;
+}
+
+.greeting {
+  composes: eco-title from global;
+  color: #fff;
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+
+.username {
+  color: #fff; /* Match the title color */
+}
+
+.subtitle {
+  color: var(--on-surface-variant);
+  font-size: 1rem;
+}
+
+.streakBadge {
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+.streakFire {
+  font-size: 24px;
+}
+
+.streakText {
+  display: flex;
+  flex-direction: column;
+}
+
+.streakCount {
+  font-family: var(--font-fira);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.streakLabel {
+  font-family: var(--font-fira);
+  font-size: 10px;
+  color: var(--outline);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── XP Panel ── */
+.xpPanel {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  padding: 32px;
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.xpPanel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--primary);
+  box-shadow: 0 0 15px var(--primary);
+}
+
+.xpTopRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.xpLevelBlock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.xpPlanet {
+  filter: drop-shadow(0 0 5px var(--primary));
+}
+
+.xpLevelText {
+  font-family: var(--font-space-grotesk);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.xpValueBlock {
+  text-align: right;
+}
+
+.xpValue {
+  font-family: var(--font-fira);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.xpUnit {
+  font-family: var(--font-fira);
+  font-size: 14px;
+  color: var(--outline);
+  margin-left: 8px;
+}
+
+.xpBarTrack {
+  height: 24px;
+  background: #eee;
+  border: 3px solid #000;
+  margin-bottom: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.xpBarFill {
+  height: 100%;
+  background: var(--primary);
+  border-right: 3px solid #000;
+  position: relative;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.xpBarGlow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 100%;
+  background: #fff;
+  filter: blur(8px);
+  opacity: 0.5;
+}
+
+.xpDetail {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-fira);
+  font-size: 12px;
+  color: var(--on-surface-variant);
+}.progressRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* ── Brutal Components ── */
+.brutalStatItem {
+  background: #fff;
+  border: 4px solid #000;
+  padding: 1.5rem;
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brutalStatItem:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0px 0px var(--primary);
+  border-color: var(--primary);
+}
+
+.statLabel {
+  font-family: var(--font-fira);
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.statValue {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #000;
+  line-height: 1;
+}
+
+.brutalProgressCard {
+  background: #fff;
+  border: 4px solid #000;
+  padding: 1.5rem;
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+}
+
+.brutalProgressCard:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0px 0px var(--primary);
+  border-color: var(--primary);
+}
+
+.progressHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.progressIcon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+  color: #000;
+}
+
+.progressInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.progressLabel {
+  font-size: 0.875rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #000;
+}
+
+.progressPct {
+  font-family: var(--font-fira);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #000;
+}
+
+.progressTrack {
+  height: 12px;
+  background: #eee;
+  border: 2px solid #000;
+  position: relative;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-right: 2px solid #000;
+}
+
+.progressDetail {
+  font-family: var(--font-fira);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(0,0,0,0.6);
+}
+
+/* ── Sections ── */
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  margin-bottom: 24px;
+  color: var(--on-surface);
+}
+
+.sectionIcon {
+  color: var(--secondary);
+}
+
+.actionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.brutalActionCard {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--surface-container-low);
+  border: 2px solid #000;
+  text-decoration: none;
+  color: var(--on-surface);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.brutalActionCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+              rgba(34, 197, 94, 0.1) 0%, 
+              transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.brutalActionCard:hover {
+  transform: translate(-4px, -4px);
+  border-color: var(--accent);
+  box-shadow: 8px 8px 0px 0px var(--accent);
+}
+
+.brutalActionCard:hover::before {
+  opacity: 1;
+}
+
+.brutalActionIcon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-container-highest);
+  color: var(--accent);
+  transition: all 0.3s;
+}
+
+.brutalActionCard:hover .brutalActionIcon {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  background-color: var(--accent);
+  color: var(--on-primary);
+}
+
+.brutalActionContent {
+  flex: 1;
+}
+
+.brutalActionContent h4 {
+  font-family: var(--font-space-grotesk);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--on-surface);
+  letter-spacing: 1px;
+}
+
+.brutalActionContent p {
+  font-family: var(--font-fira);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--on-surface-variant);
+}
+
+.brutalActionArrow {
+  font-size: 1.25rem;
+  color: var(--outline);
+  transition: transform 0.3s, color 0.3s;
+}
+
+.brutalActionCard:hover .brutalActionArrow {
+  transform: translateX(5px);
+  color: var(--accent);
+}
+
+.badgeBarTrack {
+  height: 4px;
+  background: var(--surface-container-highest);
+  margin-bottom: 8px;
+}
+
+.badgeBarFill {
+  height: 100%;
+  background: var(--secondary);
+}
+
+.badgeDetail {
+  font-family: var(--font-fira);
+  font-size: 10px;
+  color: var(--outline);
+}
+
+/* ── Biomes Section ── */
+.biomesSection {
+  margin-bottom: 48px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.viewAll {
+  font-family: var(--font-fira);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.viewAll:hover {
+  border-color: var(--primary);
+}
+
+.biomesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+/* ── Action Grid ── */
+.actionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.actionCard {
+  background: var(--surface-container-low);
+  border: 2px solid #000;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 4px 4px 0px 0px #000;
+}
+
+.actionCard:hover {
+  transform: translate(-4px, -4px);
+  border-color: var(--accent);
+  background: var(--surface-container-high);
+  box-shadow: 12px 12px 0px 0px var(--accent);
+}
+
+.actionCard::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.actionCard:hover::after {
+  opacity: 1;
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.cardTitle {
+  font-family: var(--font-space-grotesk);
+  font-size: 1.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.cardDesc {
+  font-family: var(--font-fira);
+  color: var(--on-surface-variant);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.cardDecoration {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 60px;
+  height: 60px;
+  opacity: 0.05;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.actionCard :global(.corner-tl),
+.actionCard :global(.corner-tr),
+.actionCard :global(.corner-bl),
+.actionCard :global(.corner-br) {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--accent);
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.actionCard:hover :global(.corner-tl),
+.actionCard:hover :global(.corner-tr),
+.actionCard:hover :global(.corner-bl),
+.actionCard:hover :global(.corner-br) {
+  opacity: 1;
+  width: 15px;
+  height: 15px;
+}
+
+.actionCard :global(.corner-tl) { top: 0; left: 0; border-top: 2px solid; border-left: 2px solid; }
+.actionCard :global(.corner-tr) { top: 0; right: 0; border-top: 2px solid; border-right: 2px solid; }
+.actionCard :global(.corner-bl) { bottom: 0; left: 0; border-bottom: 2px solid; border-left: 2px solid; }
+.actionCard :global(.corner-br) { bottom: 0; right: 0; border-bottom: 2px solid; border-right: 2px solid; }
+
+@media (max-width: 1024px) {
+  .progressRow {
+    grid-template-columns: 1fr;
+  }
+  .actionsGrid {
+    grid-template-columns: 1fr;
+  }
+}

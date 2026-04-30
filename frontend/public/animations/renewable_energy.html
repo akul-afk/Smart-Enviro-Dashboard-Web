@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renewable Energy Sources Infographic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color Palette */
+            --bg-base: #F8FAFC;
+            --text-dark: #0F172A;
+            --text-light: #475569;
+            --border-color: #1E293B;
+            
+            --solar-main: #FBBF24;
+            --solar-light: #FEF3C7;
+            --wind-main: #38BDF8;
+            --wind-light: #E0F2FE;
+            --hydro-main: #34D399;
+            --hydro-light: #D1FAE5;
+            
+            /* Claymorphism Shadows */
+            --clay-inner: inset 4px 4px 8px rgba(255, 255, 255, 0.9), inset -4px -4px 8px rgba(0, 0, 0, 0.08);
+            --clay-shadow: 8px 8px 20px rgba(0, 0, 0, 0.1);
+            --clay-shadow-hover: 12px 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- UI Components --- */
+        .clay-box {
+            background: white;
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: var(--clay-shadow), var(--clay-inner);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .clay-btn {
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--text-dark);
+            padding: 12px 24px;
+            outline: none;
+        }
+
+        .clay-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--clay-shadow-hover), var(--clay-inner);
+        }
+
+        .clay-btn:active {
+            transform: translateY(2px);
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1), var(--clay-inner);
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 15px 30px;
+            z-index: 10;
+            position: relative;
+            gap: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 16px;
+            grid-column: 2;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: #fff;
+            opacity: 0.7;
+            transform: scale(0.95);
+        }
+
+        .tab-btn.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .tab-btn[data-target="solar"].active { background: var(--solar-light); border-color: #D97706; }
+        .tab-btn[data-target="wind"].active { background: var(--wind-light); border-color: #0284C7; }
+        .tab-btn[data-target="hydro"].active { background: var(--hydro-light); border-color: #059669; }
+
+        .deep-dive-btn {
+            grid-column: 3;
+            justify-self: end;
+            background-color: #2563EB;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            padding: 10px 24px;
+            border-radius: 9999px;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .deep-dive-btn:hover {
+            background-color: #1D4ED8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+        }
+
+        /* --- Main Content Area --- */
+        main {
+            flex: 1;
+            position: relative;
+            margin: 0 30px 30px 30px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 4px solid var(--border-color);
+            box-shadow: var(--clay-shadow), inset 6px 6px 12px rgba(255,255,255,0.6), inset -6px -6px 12px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .pane {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .pane.active { opacity: 1; pointer-events: auto; }
+
+        svg.infographic { width: 100%; height: 100%; display: block; }
+
+        /* --- SVG Animations & Interactivity --- */
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes dash { to { stroke-dashoffset: -20; } }
+
+        .interactive-element { cursor: pointer; transition: filter 0.3s ease; }
+        .interactive-element:hover { filter: drop-shadow(0px 8px 12px rgba(0,0,0,0.4)) brightness(1.15); }
+
+        .energy-line {
+            stroke: #FFF; stroke-width: 4; stroke-dasharray: 10 10;
+            animation: dash 1s linear infinite; filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
+        }
+
+        /* --- Floating Tooltip --- */
+        #tooltip {
+            position: absolute; top: 0; left: 0; width: 280px;
+            background: white; padding: 16px; border: 3px solid var(--border-color);
+            border-radius: 16px; box-shadow: var(--clay-shadow), var(--clay-inner);
+            pointer-events: none; opacity: 0; z-index: 100;
+            transition: opacity 0.2s ease; transform: translate(15px, 15px);
+        }
+
+        #tooltip h3 { margin-bottom: 6px; font-size: 1.1rem; font-weight: 800; }
+        #tooltip p { font-size: 0.9rem; color: var(--text-light); line-height: 1.4; }
+        .tooltip-badge {
+            display: inline-block; padding: 4px 8px; border-radius: 8px;
+            font-size: 0.75rem; font-weight: 900; margin-bottom: 8px;
+            border: 2px solid var(--border-color);
+        }
+
+        /* --- Sidebar (Deep Dive) --- */
+        #sidebar {
+            position: fixed; top: 0; right: -450px; width: 420px; height: 100%;
+            background: #fff; border-left: 4px solid var(--border-color);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1); z-index: 200;
+            transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex; flex-direction: column;
+        }
+
+        #sidebar.open { right: 0; }
+
+        .sidebar-header {
+            padding: 24px; border-bottom: 3px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center; background: var(--bg-base);
+        }
+
+        .sidebar-close {
+            background: #FF6B6B; color: white; border: 3px solid var(--border-color);
+            border-radius: 50%; width: 36px; height: 36px;
+            font-weight: 900; cursor: pointer; box-shadow: inset 2px 2px 4px rgba(255,255,255,0.4);
+        }
+
+        .sidebar-content { padding: 24px; overflow-y: auto; flex: 1; }
+        .info-card { padding: 20px; margin-bottom: 24px; background: white; }
+        .info-card h4 { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; margin-bottom: 12px; }
+        .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border-color); }
+        .dot-solar { background: var(--solar-main); }
+        .dot-wind { background: var(--wind-main); }
+        .dot-hydro { background: var(--hydro-main); }
+        .dot-ai { background: #8B5CF6; }
+
+        /* AI Insight styling */
+        .ai-insight {
+            background: #EDE9FE; border-color: #8B5CF6;
+        }
+        .ai-insight h4 { color: #6D28D9; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div></div>
+        <div class="tabs">
+            <button class="clay-box clay-btn tab-btn active" data-target="solar">☀️ Solar Array</button>
+            <button class="clay-box clay-btn tab-btn" data-target="wind">🌬️ Wind Energy</button>
+            <button class="clay-box clay-btn tab-btn" data-target="hydro">🌊 Hydro Dam</button>
+        </div>
+        <button id="open-sidebar" class="deep-dive-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg> DEEP DIVE
+        </button>
+    </header>
+
+    <main>
+        <!-- SOLAR PANE -->
+        <div id="solar" class="pane active" style="background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 100%);">
+            <svg class="infographic" viewBox="-60 -40 1320 880" preserveAspectRatio="xMidYMid slice">
+                
+                <!-- Sky Background Elements -->
+                <path d="M 200 150 Q 230 120 270 150 Q 310 130 330 160 Q 370 180 330 200 L 210 200 Q 170 180 200 150 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M 800 100 Q 830 70 870 100 Q 910 80 930 110 Q 970 130 930 150 L 810 150 Q 770 130 800 100 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+
+                <!-- The Sun -->
+                <g class="interactive-element" data-title="The Sun" data-desc="The ultimate power source. Emits photons that travel to Earth, providing inexhaustible energy for photovoltaic conversion." data-color="var(--solar-main)" transform="translate(180, 150)">
+                    <circle cx="0" cy="0" r="70" fill="#FBBF24" stroke="#1E293B" stroke-width="4"/>
+                    <g style="animation: spin 15s linear infinite; transform-origin: 0 0;">
+                        <path d="M0 -90 L0 -110 M0 90 L0 110 M-90 0 L-110 0 M90 0 L110 0 M-65 -65 L-80 -80 M65 65 L80 80 M-65 65 L-80 80 M65 -65 L80 -80" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                </g>
+
+                <!-- Rolling Hills -->
+                <path d="M -50 550 Q 300 450 600 600 T 1300 500 L 1300 800 L -50 800 Z" fill="#86EFAC" stroke="#1E293B" stroke-width="4"/>
+                <path d="M -50 600 Q 400 500 800 650 T 1300 600 L 1300 800 L -50 800 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="4"/>
+                <path d="M -50 650 Q 600 550 1200 750 L 1300 800 L -50 800 Z" fill="#22C55E" stroke="#1E293B" stroke-width="4"/>
+
+                <!-- Background Trees -->
+                <g transform="translate(100, 520) scale(0.8)">
+                    <rect x="-4" y="20" width="8" height="20" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="25" fill="#15803D" stroke="#1E293B" stroke-width="3"/>
+                </g>
+                <g transform="translate(1100, 620) scale(0.9)">
+                    <rect x="-4" y="20" width="8" height="20" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="25" fill="#16A34A" stroke="#1E293B" stroke-width="3"/>
+                </g>
+
+                <!-- Grid Pole -->
+                <g class="interactive-element" data-title="Power Grid" data-desc="Excess energy is exported back to the grid. High-voltage lines transport AC electricity to other homes." data-color="#EF4444">
+                    <rect x="1000" y="400" width="16" height="350" fill="#78350F" stroke="#1E293B" stroke-width="4"/>
+                    <rect x="950" y="440" width="116" height="12" fill="#78350F" stroke="#1E293B" stroke-width="4"/>
+                    <!-- Wires extending out -->
+                    <path d="M 950 446 Q 880 470 800 450" fill="none" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M 1060 446 Q 1150 480 1250 440" fill="none" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M 1008 400 Q 1150 420 1250 380" fill="none" stroke="#1E293B" stroke-width="3"/>
+                    
+                    <!-- Transformer -->
+                    <rect x="970" y="500" width="40" height="60" rx="4" fill="#94A3B8" stroke="#1E293B" stroke-width="4"/>
+                    <path d="M 990 452 L 990 500" fill="none" stroke="#1E293B" stroke-width="3"/>
+                    <line x1="970" y1="515" x2="1010" y2="515" stroke="#1E293B" stroke-width="3"/>
+                    <line x1="970" y1="530" x2="1010" y2="530" stroke="#1E293B" stroke-width="3"/>
+                    <line x1="970" y1="545" x2="1010" y2="545" stroke="#1E293B" stroke-width="3"/>
+                </g>
+
+                <!-- Main House Structure -->
+                <rect x="300" y="450" width="500" height="300" fill="#F8FAFC" stroke="#1E293B" stroke-width="5"/>
+                
+                <!-- Roof Back Layer -->
+                <polygon points="250,450 350,280 750,280 850,450" fill="#1E40AF" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+                
+                <!-- Roof Front Lip -->
+                <polygon points="230,450 870,450 850,480 250,480" fill="#2563EB" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+
+                <!-- Solar Panels -->
+                <g class="interactive-element" data-title="Photovoltaic (PV) Array" data-desc="Silicon cells absorb photons, knocking electrons loose. This creates a direct current (DC) electrical circuit." data-color="#3B82F6">
+                    <polygon points="370,310 730,310 800,430 300,430" fill="#0F172A" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+                    <!-- Grid Lines -->
+                    <line x1="345" y1="350" x2="755" y2="350" stroke="#38BDF8" stroke-width="3"/>
+                    <line x1="325" y1="390" x2="775" y2="390" stroke="#38BDF8" stroke-width="3"/>
+                    <line x1="430" y1="310" x2="400" y2="430" stroke="#38BDF8" stroke-width="3"/>
+                    <line x1="490" y1="310" x2="480" y2="430" stroke="#38BDF8" stroke-width="3"/>
+                    <line x1="550" y1="310" x2="550" y2="430" stroke="#38BDF8" stroke-width="3"/>
+                    <line x1="610" y1="310" x2="620" y2="430" stroke="#38BDF8" stroke-width="3"/>
+                    <line x1="670" y1="310" x2="700" y2="430" stroke="#38BDF8" stroke-width="3"/>
+                </g>
+
+                <!-- House Features (Window & Door) -->
+                <rect x="330" y="520" width="80" height="70" rx="4" fill="#BAE6FD" stroke="#1E293B" stroke-width="4"/>
+                <line x1="370" y1="520" x2="370" y2="590" stroke="#1E293B" stroke-width="4"/>
+                <line x1="330" y1="555" x2="410" y2="555" stroke="#1E293B" stroke-width="4"/>
+                
+                <rect x="440" y="550" width="70" height="200" fill="#334155" stroke="#1E293B" stroke-width="4"/>
+                <circle cx="495" cy="650" r="5" fill="#F8FAFC"/>
+
+                <!-- Home Power Cutaway Room -->
+                <g class="interactive-element" data-title="Home Power" data-desc="Clean electricity flows directly into the home's electrical panel, powering lights, appliances, and devices." data-color="#10B981">
+                    <rect x="540" y="520" width="230" height="230" fill="#E2E8F0" stroke="#1E293B" stroke-width="4"/>
+                    <!-- Desk & PC -->
+                    <rect x="580" y="700" width="120" height="15" rx="2" fill="#94A3B8" stroke="#1E293B" stroke-width="3"/>
+                    <rect x="630" y="650" width="60" height="40" rx="4" fill="#0F172A" stroke="#1E293B" stroke-width="3"/>
+                    <rect x="655" y="690" width="10" height="10" fill="#64748B" stroke="#1E293B" stroke-width="3"/>
+                    
+                    <!-- Hanging Lightbulb -->
+                    <!-- Wire from ceiling -->
+                    <line x1="600" y1="520" x2="600" y2="550" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Glowing Aura -->
+                    <circle cx="600" cy="595" r="45" fill="#FEF08A" opacity="0.6" style="animation: pulse 2s infinite;"/>
+                    <!-- Bulb Glass -->
+                    <path d="M 595 562 L 605 562 C 605 575 620 580 620 595 C 620 615 580 615 580 595 C 580 580 595 575 595 562 Z" fill="#FDE047" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Bulb Base -->
+                    <rect x="592" y="550" width="16" height="12" fill="#94A3B8" stroke="#1E293B" stroke-width="3"/>
+                    <line x1="592" y1="554" x2="608" y2="554" stroke="#1E293B" stroke-width="2"/>
+                    <line x1="592" y1="558" x2="608" y2="558" stroke="#1E293B" stroke-width="2"/>
+                </g>
+
+                <!-- Power Inverter -->
+                <g class="interactive-element" data-title="Power Inverter" data-desc="Converts the variable Direct Current (DC) output of the solar panels into utility frequency Alternating Current (AC)." data-color="#8B5CF6">
+                    <!-- Blue conduit wire -->
+                    <path d="M 730 460 L 730 520 L 830 520 L 830 580" fill="none" stroke="#3B82F6" stroke-width="10"/>
+                    <!-- Animated flow in conduit -->
+                    <path d="M 730 460 L 730 520 L 830 520 L 830 580" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 10" style="animation: dash 1s linear infinite;" fill="none"/>
+                    
+                    <rect x="800" y="580" width="60" height="90" rx="8" fill="#475569" stroke="#1E293B" stroke-width="4"/>
+                    <rect x="815" y="600" width="30" height="25" rx="3" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Bolt symbol -->
+                    <path d="M 830 605 L 820 615 L 830 615 L 825 622 L 835 610 L 825 610 Z" fill="#FEF08A"/>
+                </g>
+
+                <!-- Animated Energy Flow Arrows -->
+                <!-- Sun to Roof -->
+                <path d="M 230 230 L 350 350" class="energy-line" stroke="#F59E0B" stroke-width="8" fill="none"/>
+                <path d="M 300 180 L 450 320" class="energy-line" stroke="#F59E0B" stroke-width="8" fill="none"/>
+                <path d="M 350 140 L 550 300" class="energy-line" stroke="#F59E0B" stroke-width="8" fill="none"/>
+                
+                <!-- Inverter to House -->
+                <path d="M 800 660 L 750 660 L 750 720 L 680 720" class="energy-line" stroke="#FDE047" stroke-width="6" fill="none"/>
+                
+                <!-- Inverter to Grid -->
+                <path d="M 860 660 L 920 660 L 920 540 L 970 540" class="energy-line" stroke="#FDE047" stroke-width="6" fill="none"/>
+                
+                <!-- Grid out to World -->
+                <path d="M 1010 440 Q 1100 480 1200 440" class="energy-line" stroke="#FDE047" stroke-width="6" fill="none"/>
+
+            </svg>
+        </div>
+
+        <!-- WIND PANE (Onshore) -->
+        <div id="wind" class="pane" style="background: linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 100%);">
+            <svg class="infographic" viewBox="-60 -40 1320 880" preserveAspectRatio="xMidYMid slice">
+                <!-- Sun -->
+                <g class="interactive-element" data-title="The Sun" data-desc="Solar energy unevenly heats the Earth's surface, creating atmospheric pressure differences that drive the wind." data-color="#FBBF24" transform="translate(1000, 150)">
+                    <circle cx="0" cy="0" r="60" fill="#FBBF24" stroke="#1E293B" stroke-width="4"/>
+                    <!-- face -->
+                    <circle cx="-15" cy="-5" r="5" fill="#1E293B"/>
+                    <circle cx="15" cy="-5" r="5" fill="#1E293B"/>
+                    <path d="M -15 15 Q 0 30 15 15" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                    <g style="animation: spin 20s linear infinite; transform-origin: 0 0;">
+                        <path d="M0 -75 L0 -95 M0 75 L0 95 M-75 0 L-95 0 M75 0 L95 0 M-55 -55 L-70 -70 M55 55 L70 70 M-55 55 L-70 70 M55 -55 L70 -70" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                </g>
+
+                <!-- Clouds & Wind Swirls -->
+                <path d="M 150 150 Q 180 120 220 150 Q 260 130 280 160 Q 320 180 280 200 L 160 200 Q 120 180 150 150" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M 650 120 Q 680 90 720 120 Q 760 100 780 130 Q 820 150 780 170 L 660 170 Q 620 150 650 120" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                
+                <path d="M 50 300 Q 200 250 350 300 Q 400 320 380 350 Q 350 350 350 320" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+                <path d="M -50 200 Q 150 220 300 180 Q 400 150 450 200 Q 480 250 450 270 Q 420 270 420 240" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+                <path d="M 550 300 Q 700 280 850 320 Q 900 350 880 380 Q 850 380 850 350" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+
+                <!-- Mountains Background -->
+                <path d="M -50 500 L 100 300 L 250 500 Z" fill="#9CA3AF" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M 100 300 L 130 340 L 110 350 L 100 330 L 80 350 L 70 340 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+
+                <path d="M 850 550 L 1000 350 L 1150 550 Z" fill="#9CA3AF" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M 1000 350 L 1030 390 L 1010 400 L 1000 380 L 980 400 L 970 390 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+
+                <path d="M 200 550 L 350 350 L 500 550 Z" fill="#64748B" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M 350 350 L 380 390 L 360 400 L 350 380 L 330 400 L 320 390 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+
+                <!-- Rolling Hills -->
+                <path d="M -50 500 Q 200 450 450 550 T 900 500 T 1300 550 L 1300 800 L -50 800 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="4"/>
+                <path d="M -50 580 Q 250 500 600 620 T 1300 580 L 1300 800 L -50 800 Z" fill="#22C55E" stroke="#1E293B" stroke-width="4"/>
+                
+                <!-- Dirt Path -->
+                <path d="M 750 600 Q 800 650 700 700 T 800 800 L 900 800 T 850 700 Q 950 650 850 600 Z" fill="#D4A373" stroke="#1E293B" stroke-width="4"/>
+
+                <!-- Background Pine Trees -->
+                <g transform="translate(600, 520) scale(0.6)">
+                    <rect x="-4" y="20" width="8" height="15" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M 0 -10 L 20 25 L -20 25 Z" fill="#15803D" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+                <g transform="translate(850, 530) scale(0.7)">
+                    <rect x="-4" y="20" width="8" height="15" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M 0 -10 L 20 25 L -20 25 Z" fill="#16A34A" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+                <g transform="translate(880, 520) scale(0.5)">
+                    <rect x="-4" y="20" width="8" height="15" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M 0 -10 L 20 25 L -20 25 Z" fill="#15803D" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Turbines -->
+                <!-- Turbine 1 (Small Left) -->
+                <g class="interactive-element" data-title="Wind Turbine" data-desc="Captures kinetic energy from the wind using aerodynamically designed blades." data-color="#38BDF8" transform="translate(150, 480) scale(0.6)">
+                    <!-- Tower -->
+                    <path d="M -15 200 L 15 200 L 5 -150 L -5 -150 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="4"/>
+                    <!-- Rotor -->
+                    <g style="animation: spin 3s linear infinite; transform-origin: 0 -150px;">
+                        <path d="M 0 -150 L -10 -280 C -15 -300 15 -300 10 -280 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                        <path d="M 0 -150 L 115 -75 C 130 -65 115 -40 100 -50 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                        <path d="M 0 -150 L -115 -75 C -130 -65 -115 -40 -100 -50 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                        <circle cx="0" cy="-150" r="15" fill="#FDE047" stroke="#1E293B" stroke-width="4"/>
+                    </g>
+                </g>
+
+                <!-- Turbine 2 (Medium Left) -->
+                <g class="interactive-element" data-title="Wind Turbine" data-desc="Converts the mechanical rotation of the blades into electricity via a generator in the nacelle." data-color="#38BDF8" transform="translate(350, 520) scale(0.8)">
+                    <!-- Tower -->
+                    <path d="M -15 200 L 15 200 L 5 -150 L -5 -150 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="4"/>
+                    <!-- Rotor -->
+                    <g style="animation: spin 3.5s linear infinite; transform-origin: 0 -150px;">
+                        <path d="M 0 -150 L -10 -280 C -15 -300 15 -300 10 -280 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                        <path d="M 0 -150 L 115 -75 C 130 -65 115 -40 100 -50 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                        <path d="M 0 -150 L -115 -75 C -130 -65 -115 -40 -100 -50 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                        <circle cx="0" cy="-150" r="15" fill="#FDE047" stroke="#1E293B" stroke-width="4"/>
+                    </g>
+                </g>
+
+                <!-- Turbine 3 (Large Center) -->
+                <g class="interactive-element" data-title="Primary Wind Turbine" data-desc="Utility-scale turbines can be over 100 meters tall to catch stronger, more consistent winds higher in the atmosphere." data-color="#38BDF8" transform="translate(600, 600) scale(1.2)">
+                    <!-- Tower -->
+                    <path d="M -15 100 L 15 100 L 5 -200 L -5 -200 Z" fill="#F8FAFC" stroke="#1E293B" stroke-width="4"/>
+                    <!-- Rotor -->
+                    <g style="animation: spin 4s linear infinite; transform-origin: 0 -200px;">
+                        <!-- Blades -->
+                        <path d="M 0 -200 L -15 -350 C -25 -380 25 -380 15 -350 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                        <path d="M 0 -200 L 130 -125 C 155 -110 140 -70 115 -85 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                        <path d="M 0 -200 L -130 -125 C -155 -110 -140 -70 -115 -85 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="4"/>
+                        <!-- Hub -->
+                        <circle cx="0" cy="-200" r="18" fill="#FDE047" stroke="#1E293B" stroke-width="4"/>
+                    </g>
+                </g>
+
+                <!-- Foreground Round Trees -->
+                <g transform="translate(450, 520) scale(0.8)">
+                    <rect x="-6" y="20" width="12" height="20" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="-10" cy="0" r="20" fill="#15803D" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="10" cy="-10" r="20" fill="#16A34A" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="15" cy="15" r="15" fill="#22C55E" stroke="#1E293B" stroke-width="3"/>
+                </g>
+                <g transform="translate(500, 540) scale(0.6)">
+                    <rect x="-6" y="20" width="12" height="20" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="-10" cy="0" r="20" fill="#15803D" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="10" cy="-10" r="20" fill="#16A34A" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="15" cy="15" r="15" fill="#22C55E" stroke="#1E293B" stroke-width="3"/>
+                </g>
+
+                <!-- Foreground Pine Trees -->
+                <g transform="translate(50, 680) scale(1.5)">
+                    <rect x="-4" y="20" width="8" height="15" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M 0 -15 L 25 30 L -25 30 Z" fill="#16A34A" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+                <g transform="translate(120, 720) scale(1.2)">
+                    <rect x="-4" y="20" width="8" height="15" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                    <path d="M 0 -15 L 25 30 L -25 30 Z" fill="#15803D" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Power Transmission Network -->
+                <g class="interactive-element" data-title="Grid Transmission" data-desc="Transports generated electricity across the landscape from the wind farm to local communities." data-color="#FDE047">
+                    <!-- Black Wires -->
+                    <path d="M 150 600 Q 200 650 250 550 T 400 700 T 550 750 T 750 780 T 950 720 T 1100 680" fill="none" stroke="#1E293B" stroke-width="3"/>
+                    
+                    <!-- Glowing Energy Flow -->
+                    <path d="M 150 600 Q 200 650 250 550 T 400 700 T 550 750 T 750 780 T 950 720 T 1100 680" stroke="#FEF08A" stroke-width="8" stroke-dasharray="25 25" style="animation: dash 1s linear infinite;" fill="none"/>
+                    
+                    <!-- Poles -->
+                    <!-- Pole 1 -->
+                    <g transform="translate(250, 520)">
+                        <rect x="-4" y="0" width="8" height="80" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                        <rect x="-20" y="10" width="40" height="6" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                    </g>
+                    <!-- Pole 2 -->
+                    <g transform="translate(400, 660)">
+                        <rect x="-4" y="0" width="8" height="80" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                        <rect x="-20" y="10" width="40" height="6" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                    </g>
+                    <!-- Pole 3 -->
+                    <g transform="translate(550, 720)">
+                        <rect x="-4" y="0" width="8" height="60" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                        <rect x="-20" y="10" width="40" height="6" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                    </g>
+                    <!-- Pole 4 -->
+                    <g transform="translate(750, 750)">
+                        <rect x="-4" y="0" width="8" height="60" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                        <rect x="-20" y="10" width="40" height="6" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                    </g>
+                    <!-- Pole 5 -->
+                    <g transform="translate(950, 680)">
+                        <rect x="-4" y="0" width="8" height="60" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                        <rect x="-20" y="10" width="40" height="6" fill="#92400E" stroke="#1E293B" stroke-width="3"/>
+                    </g>
+                </g>
+
+                <!-- Town Community -->
+                <g class="interactive-element" data-title="Local Community" data-desc="Homes powered cleanly and sustainably by local onshore wind farms, reducing carbon emissions." data-color="#10B981" transform="translate(900, 550)">
+                    
+                    <!-- House 1 (Back Right) -->
+                    <g transform="translate(150, -50)">
+                        <rect x="0" y="30" width="50" height="40" fill="#FCA5A5" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M -10 30 L 25 -10 L 60 30 Z" fill="#EF4444" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="15" y="45" width="10" height="15" fill="#78350F" stroke="#1E293B" stroke-width="2"/>
+                        <circle cx="40" cy="50" r="5" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                        <rect x="35" y="0" width="10" height="20" fill="#9CA3AF" stroke="#1E293B" stroke-width="3"/>
+                        <!-- Smoke -->
+                        <path d="M 40 -10 Q 30 -20 40 -30 T 40 -50" fill="none" stroke="#D1D5DB" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                    </g>
+
+                    <!-- House 2 (Back Left) -->
+                    <g transform="translate(60, 20)">
+                        <rect x="0" y="30" width="60" height="50" fill="#FDE047" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M -10 30 L 30 -10 L 70 30 Z" fill="#F97316" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="25" y="50" width="15" height="30" fill="#78350F" stroke="#1E293B" stroke-width="2"/>
+                        <circle cx="12" cy="55" r="6" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                        <circle cx="48" cy="55" r="6" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                        <rect x="45" y="-5" width="10" height="20" fill="#9CA3AF" stroke="#1E293B" stroke-width="3"/>
+                        <!-- Smoke -->
+                        <path d="M 50 -15 Q 40 -25 50 -35 T 50 -55" fill="none" stroke="#D1D5DB" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                    </g>
+
+                    <!-- House 3 (Front Right) -->
+                    <g transform="translate(180, 50)">
+                        <rect x="0" y="30" width="60" height="40" fill="#FDE047" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M -10 30 L 30 -5 L 70 30 Z" fill="#EF4444" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="10" y="45" width="15" height="25" fill="#78350F" stroke="#1E293B" stroke-width="2"/>
+                        <circle cx="45" cy="50" r="6" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                    </g>
+
+                    <!-- House 4 (Front Left - Connecting House) -->
+                    <g transform="translate(0, 100)">
+                        <rect x="0" y="30" width="70" height="50" fill="#93C5FD" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M -10 30 L 35 -10 L 80 30 Z" fill="#EF4444" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- Energy Lightning icon on house -->
+                        <path d="M 35 45 L 25 60 L 35 60 L 30 75 L 45 55 L 35 55 Z" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                    </g>
+                </g>
+
+                <!-- Flowers bottom left -->
+                <g transform="translate(180, 750)">
+                    <circle cx="0" cy="0" r="4" fill="#FDE047"/>
+                    <circle cx="-6" cy="-6" r="4" fill="#FFFFFF"/>
+                    <circle cx="6" cy="-6" r="4" fill="#FFFFFF"/>
+                    <circle cx="-6" cy="6" r="4" fill="#FFFFFF"/>
+                    <circle cx="6" cy="6" r="4" fill="#FFFFFF"/>
+                </g>
+                <g transform="translate(240, 760)">
+                    <circle cx="0" cy="0" r="4" fill="#FDE047"/>
+                    <circle cx="-6" cy="-6" r="4" fill="#FCA5A5"/>
+                    <circle cx="6" cy="-6" r="4" fill="#FCA5A5"/>
+                    <circle cx="-6" cy="6" r="4" fill="#FCA5A5"/>
+                    <circle cx="6" cy="6" r="4" fill="#FCA5A5"/>
+                </g>
+                <g transform="translate(290, 750)">
+                    <circle cx="0" cy="0" r="4" fill="#FDE047"/>
+                    <circle cx="-6" cy="-6" r="4" fill="#93C5FD"/>
+                    <circle cx="6" cy="-6" r="4" fill="#93C5FD"/>
+                    <circle cx="-6" cy="6" r="4" fill="#93C5FD"/>
+                    <circle cx="6" cy="6" r="4" fill="#93C5FD"/>
+                </g>
+
+            </svg>
+        </div>
+
+        <!-- HYDRO PANE -->
+        <div id="hydro" class="pane" style="background: linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 100%);">
+            <svg class="infographic" viewBox="-60 -40 1320 880" preserveAspectRatio="xMidYMid slice">
+                <!-- Sun & Clouds -->
+                <circle cx="950" cy="150" r="40" fill="#FBBF24" stroke="#1E293B" stroke-width="4"/>
+                <g transform="translate(950, 150)">
+                    <path d="M 0 -50 L 0 -60 M 0 50 L 0 60 M -50 0 L -60 0 M 50 0 L 60 0 M -35 -35 L -45 -45 M 35 35 L 45 45 M -35 35 L -45 45 M 35 -35 L 45 -45" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <path d="M 200 150 Q 230 120 270 150 Q 310 130 330 160 Q 370 180 330 200 L 210 200 Q 170 180 200 150 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+
+                <!-- Mountains Background -->
+                <path d="M -50 400 L 100 200 L 250 400 L 400 150 L 600 400 L 800 250 L 1000 450 L 1250 250 L 1300 400 L 1300 800 L -50 800 Z" fill="#9CA3AF" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M 100 200 L 130 240 L 110 250 L 100 230 L 80 250 L 70 240 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M 400 150 L 440 200 L 410 210 L 400 190 L 370 220 L 360 200 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M 800 250 L 840 290 L 810 300 L 800 280 L 770 310 L 760 290 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+
+                <!-- Landmass -->
+                <path d="M -50 450 Q 200 350 450 500 T 900 450 T 1300 500 L 1300 800 L -50 800 Z" fill="#4ADE80" stroke="#1E293B" stroke-width="4"/>
+                <path d="M 300 550 Q 600 450 900 600 T 1300 650 L 1300 800 L 300 800 Z" fill="#22C55E" stroke="#1E293B" stroke-width="4"/>
+
+                <!-- Upper Reservoir Area -->
+                <g class="interactive-element" data-title="Water Reservoir" data-desc="A large man-made lake holding millions of gallons of water, storing immense potential energy due to its height." data-color="#3B82F6">
+                    <path d="M -50 380 Q 150 380 300 380 L 300 800 L -50 800 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="4"/>
+                    <path d="M 20 400 L 80 400 M 150 420 L 220 420" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+                </g>
+
+                <!-- Dam Structure -->
+                <g class="interactive-element" data-title="Hydro Dam Structure" data-desc="Massive reinforced concrete wall designed to hold back the immense pressure of the reservoir water." data-color="#94A3B8">
+                    <path d="M 280 350 L 380 350 L 500 750 L 250 750 Z" fill="#CBD5E1" stroke="#1E293B" stroke-width="5" stroke-linejoin="round"/>
+                    <rect x="300" y="380" width="15" height="20" fill="#94A3B8" stroke="#1E293B" stroke-width="3"/>
+                    <rect x="330" y="380" width="15" height="20" fill="#94A3B8" stroke="#1E293B" stroke-width="3"/>
+                    <rect x="360" y="380" width="15" height="20" fill="#94A3B8" stroke="#1E293B" stroke-width="3"/>
+                </g>
+
+                <!-- Powerhouse Building -->
+                <path d="M 400 520 L 740 520 L 720 490 L 420 490 Z" fill="#94A3B8" stroke="#1E293B" stroke-width="4" stroke-linejoin="round"/>
+                <rect x="420" y="520" width="300" height="230" rx="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="5"/>
+                <!-- Cutaway inside powerhouse -->
+                <rect x="440" y="550" width="260" height="180" fill="#E2E8F0" stroke="#1E293B" stroke-width="4"/>
+
+                <!-- Penstock Cutaway (Pipe) -->
+                <g class="interactive-element" data-title="Penstock Cutaway" data-desc="A large pipe that funnels high-pressure water from the reservoir down to the turbine inside the powerhouse." data-color="#34D399">
+                    <path d="M 280 480 C 350 480 400 650 480 650 L 480 710 C 380 710 320 540 280 540 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="4"/>
+                    <!-- Water flow lines -->
+                    <path d="M 300 510 C 350 510 390 680 480 680" stroke="#E0F2FE" stroke-width="6" stroke-dasharray="15 15" fill="none" style="animation: dash 1s linear infinite;"/>
+                </g>
+
+                <!-- Tailrace (Exit River) -->
+                <g class="interactive-element" data-title="Tailrace / River Flow" data-desc="After turning the turbine, the water slows down and exits cleanly back into the natural river system." data-color="#0EA5E9">
+                    <path d="M 500 710 C 560 760 650 710 800 750 C 950 790 1100 850 1300 850 L 1300 900 L 450 900 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="4"/>
+                    <!-- Surface waves -->
+                    <path d="M 550 760 C 650 740 750 760 850 760" stroke="#93C5FD" stroke-width="4" stroke-linecap="round" fill="none"/>
+                </g>
+
+                <!-- Turbine inside Powerhouse -->
+                <g class="interactive-element" data-title="Hydro Turbine" data-desc="The kinetic force of the rushing water pushes the blades, converting water pressure into mechanical rotation." data-color="#0EA5E9" transform="translate(520, 680)">
+                    <!-- Housing -->
+                    <circle cx="0" cy="0" r="45" fill="#1E293B"/>
+                    <path d="M 0 20 Q 20 60 80 60 L 80 100 Q -20 100 -40 40 Z" fill="#3B82F6" stroke="#1E293B" stroke-width="4"/>
+                    
+                    <!-- Spinning Rotor -->
+                    <g style="animation: spin 1.5s linear infinite; transform-origin: 0 0;">
+                        <circle cx="0" cy="0" r="35" fill="none" stroke="#38BDF8" stroke-width="4"/>
+                        <path d="M 0 -35 L 15 -20 L 5 -5 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2"/>
+                        <path d="M 0 35 L -15 20 L -5 5 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2"/>
+                        <path d="M 35 0 L 20 15 L 5 5 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2"/>
+                        <path d="M -35 0 L -20 -15 L -5 -5 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2"/>
+                        <circle cx="0" cy="0" r="10" fill="#F8FAFC" stroke="#1E293B" stroke-width="3"/>
+                    </g>
+                </g>
+
+                <!-- Generator inside Powerhouse -->
+                <g class="interactive-element" data-title="Generator" data-desc="Connected directly to the turbine via a shaft, it spins electromagnets inside copper coils to generate alternating current (AC) electricity." data-color="#FBBF24" transform="translate(630, 640)">
+                    <!-- Shaft connecting turbine to generator -->
+                    <rect x="-80" y="30" width="80" height="15" fill="#94A3B8" stroke="#1E293B" stroke-width="3"/>
+                    <line x1="-80" y1="37" x2="0" y2="37" stroke="#64748B" stroke-width="2"/>
+                    
+                    <!-- Generator Casing -->
+                    <rect x="0" y="0" width="90" height="80" rx="15" fill="#10B981" stroke="#1E293B" stroke-width="4"/>
+                    <path d="M 25 0 L 25 80 M 45 0 L 45 80 M 65 0 L 65 80" stroke="#1E293B" stroke-width="3" opacity="0.4"/>
+                    
+                    <!-- Electricity Zap icon -->
+                    <path d="M 45 20 L 30 45 L 48 45 L 40 65 L 65 35 L 45 35 Z" fill="#FBBF24" stroke="#1E293B" stroke-width="2"/>
+                </g>
+
+                <!-- Transmission Lines Out -->
+                <g class="interactive-element" data-title="Electricity Transmission" data-desc="High-voltage power lines carry the generated green electricity over long distances to the grid." data-color="#F59E0B">
+                    <!-- Pole 1 -->
+                    <path d="M 760 620 L 780 480 L 800 620" fill="none" stroke="#64748B" stroke-width="4"/>
+                    <path d="M 740 510 L 820 510 M 760 550 L 800 550 M 780 480 L 780 620" stroke="#64748B" stroke-width="4"/>
+                    
+                    <!-- Pole 2 -->
+                    <path d="M 940 560 L 960 420 L 980 560" fill="none" stroke="#64748B" stroke-width="4"/>
+                    <path d="M 920 450 L 1000 450 M 940 490 L 980 490 M 960 420 L 960 560" stroke="#64748B" stroke-width="4"/>
+                    
+                    <!-- Animated Arrows -->
+                    <path d="M 680 640 Q 730 600 740 510" class="energy-line" fill="none" stroke-width="3"/>
+                    <path d="M 680 640 Q 730 620 820 510" class="energy-line" fill="none" stroke-width="3"/>
+                    <path d="M 740 510 Q 830 530 920 450" class="energy-line" fill="none" stroke-width="3"/>
+                    <path d="M 820 510 Q 910 530 1000 450" class="energy-line" fill="none" stroke-width="3"/>
+                    <path d="M 920 450 Q 1000 470 1060 420" class="energy-line" fill="none" stroke-width="3"/>
+                    <path d="M 1000 450 Q 1080 470 1120 450" class="energy-line" fill="none" stroke-width="3"/>
+                </g>
+
+                <!-- Downstream Town Community -->
+                <g class="interactive-element" data-title="Local Community" data-desc="Homes powered cleanly and sustainably by local onshore wind farms, reducing carbon emissions." data-color="#10B981" transform="translate(900, 680)">
+                    
+                    <!-- House 1 -->
+                    <g transform="translate(150, -280) scale(0.8)">
+                        <rect x="0" y="30" width="50" height="40" fill="#FCA5A5" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M -10 30 L 25 -10 L 60 30 Z" fill="#EF4444" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="15" y="45" width="10" height="15" fill="#78350F" stroke="#1E293B" stroke-width="2"/>
+                        <circle cx="40" cy="50" r="5" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                    </g>
+
+                    <!-- House 2 -->
+                    <g transform="translate(220, -275) scale(0.9)">
+                        <rect x="0" y="30" width="60" height="50" fill="#FDE047" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M -10 30 L 30 -10 L 70 30 Z" fill="#F97316" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                        <rect x="25" y="50" width="15" height="30" fill="#78350F" stroke="#1E293B" stroke-width="2"/>
+                        <circle cx="12" cy="55" r="6" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                        <circle cx="48" cy="55" r="6" fill="#FEF08A" stroke="#1E293B" stroke-width="2"/>
+                    </g>
+                    
+                    <!-- Waterfront Path / Road -->
+                    <g transform="translate(220,-200)">
+  <path d="M -50 10 L 300 150" stroke="#9CA3AF" stroke-width="30" fill="none" stroke-linecap="square"/>
+  <path d="M -50 10 L 300 150" stroke="#F3F4F6" stroke-width="8" stroke-dasharray="10 10" fill="none" stroke-linecap="round"/>
+</g>
+
+                    
+                    <!-- Street Lamp 1 -->
+                    <g transform="translate(150, -200)">
+                        <line x1="0" y1="30" x2="0" y2="-20" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M -5 -20 Q 0 -30 15 -30 L 15 -25 L 0 -20 Z" fill="#1E293B"/>
+                        <circle cx="15" cy="-25" r="4" fill="#FEF08A" style="animation: pulse 2s infinite;"/>
+                        <!-- glow -->
+                        <path d="M 15 -25 L 5 10 L 25 10 Z" fill="#FEF08A" opacity="0.3"/>
+                    </g>
+
+                    <!-- Street Lamp 2 -->
+                    <g transform="translate(280, -200) scale(0.9)">
+                        <line x1="0" y1="30" x2="0" y2="-20" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M 5 -20 Q 0 -30 -15 -30 L -15 -25 L 0 -20 Z" fill="#1E293B"/>
+                        <circle cx="-15" cy="-25" r="4" fill="#FEF08A" style="animation: pulse 2s infinite;"/>
+                        <!-- glow -->
+                        <path d="M -15 -25 L -25 10 L -5 10 Z" fill="#FEF08A" opacity="0.3"/>
+                    </g>
+
+                    <!-- Pine Trees -->
+                    <g transform="translate(180, -320) scale(0.8)">
+                        <rect x="-4" y="20" width="8" height="15" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M 0 -15 L 25 30 L -25 30 Z" fill="#16A34A" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                    </g>
+                    <g transform="translate(130, -300) scale(0.8)">
+                        <rect x="-4" y="20" width="8" height="15" fill="#78350F" stroke="#1E293B" stroke-width="3"/>
+                        <path d="M 0 -15 L 25 30 L -25 30 Z" fill="#16A34A" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                    </g>
+
+                </g>
+            </svg>
+        </div>
+    </main>
+
+    <!-- FLOATING TOOLTIP -->
+    <div id="tooltip" class="clay-box">
+        <span class="tooltip-badge" id="tooltip-badge">Component</span>
+        <h3 id="tooltip-title">Title</h3>
+        <p id="tooltip-desc">Description</p>
+    </div>
+
+    <!-- SIDEBAR (Deep Dive) -->
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <h2>Deep Dive Analysis</h2>
+            <button class="sidebar-close" id="close-sidebar">X</button>
+        </div>
+        <div class="sidebar-content">
+            
+            <div class="info-card clay-box">
+                <h4><div class="dot dot-solar"></div> Solar Power</h4>
+                <p>Solar energy is harvested using Photovoltaic (PV) cells made of semiconductor materials like silicon. When sunlight hits the cells, it knocks electrons loose, creating an electrical current. Modern advancements have dramatically lowered the cost of PV panels, making solar one of the fastest-growing energy sources globally.</p>
+                <br>
+                <strong>Efficiency:</strong> Commercial panels are typically 15-22% efficient at converting sunlight to electricity.
+            </div>
+
+            <div class="info-card clay-box">
+                <h4><div class="dot dot-wind"></div> Wind Energy</h4>
+                <p>Onshore wind farms utilize clusters of large turbines placed in open landscapes with high wind corridors. As the wind blows, it spins the aerodynamic blades, converting kinetic energy into mechanical energy, which a generator then turns into electricity. This power is transmitted via local grids to nearby communities.</p>
+                <br>
+                <strong>Scale:</strong> Utility-scale onshore turbines commonly have towers reaching over 100 meters high, maximizing exposure to stronger, unblocked winds.</p>
+            </div>
+
+            <div class="info-card clay-box">
+                <h4><div class="dot dot-hydro"></div> Hydroelectric Power</h4>
+                <p>Hydroelectricity remains the largest contributor to global renewable energy. By constructing a dam, potential energy is stored in a massive reservoir. When released, gravity pulls the water down through a penstock, spinning a heavy hydraulic turbine which turns an electromagnetic generator.</p>
+                <br>
+                <strong>Reliability:</strong> Unlike solar and wind, hydro provides "baseload" power, meaning it can generate electricity 24/7 on demand.</p>
+            </div>
+            
+            <div class="info-card clay-box ai-insight">
+                <h4><div class="dot dot-ai"></div> 💡 AI Insight</h4>
+                <p>The transition to a fully renewable grid requires a "symphony of sources". Because solar only works during the day, and wind is intermittent, hydroelectric dams act as massive <strong>water batteries</strong>. Grid operators can instantly release reservoir water to spin turbines the exact moment that solar drops off or wind stops blowing, ensuring a stable, uninterrupted flow of green energy.</p>
+            </div>
+
+        </div>
+    </aside>
+
+    <script>
+        // --- Tab Navigation Logic ---
+        const tabs = document.querySelectorAll('.tab-btn');
+        const panes = document.querySelectorAll('.pane');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                panes.forEach(p => p.classList.remove('active'));
+
+                tab.classList.add('active');
+                const targetId = tab.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // --- Sidebar Logic ---
+        const sidebar = document.getElementById('sidebar');
+        const openBtn = document.getElementById('open-sidebar');
+        const closeBtn = document.getElementById('close-sidebar');
+
+        openBtn.addEventListener('click', () => { sidebar.classList.add('open'); });
+        closeBtn.addEventListener('click', () => { sidebar.classList.remove('open'); });
+
+        // --- Tooltip Logic ---
+        const tooltip = document.getElementById('tooltip');
+        const tooltipTitle = document.getElementById('tooltip-title');
+        const tooltipDesc = document.getElementById('tooltip-desc');
+        const tooltipBadge = document.getElementById('tooltip-badge');
+
+        let isTooltipVisible = false;
+
+        document.addEventListener('mouseover', (e) => {
+            const el = e.target.closest('.interactive-element');
+            if (el) {
+                isTooltipVisible = true;
+                tooltip.style.opacity = '1';
+                tooltipTitle.textContent = el.getAttribute('data-title');
+                tooltipDesc.textContent = el.getAttribute('data-desc');
+                
+                const color = el.getAttribute('data-color') || 'var(--text-dark)';
+                tooltipBadge.style.borderColor = color;
+                tooltipBadge.style.color = color;
+                tooltipBadge.style.backgroundColor = color + '15'; 
+            }
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isTooltipVisible) {
+                let x = e.pageX + 20;
+                let y = e.pageY + 20;
+
+                const tooltipRect = tooltip.getBoundingClientRect();
+                if (x + tooltipRect.width > window.innerWidth) x = window.innerWidth - tooltipRect.width - 20;
+                if (y + tooltipRect.height > window.innerHeight) y = window.innerHeight - tooltipRect.height - 20;
+
+                tooltip.style.left = x + 'px';
+                tooltip.style.top = y + 'px';
+            }
+        });
+
+        document.addEventListener('mouseout', (e) => {
+            const el = e.target.closest('.interactive-element');
+            if (el) {
+                isTooltipVisible = false;
+                tooltip.style.opacity = '0';
+            }
+        });
+    </script>
+</body>
+</html>

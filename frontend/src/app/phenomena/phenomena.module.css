@@ -1,0 +1,97 @@
+.header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: 1.5rem;
+}
+
+.networkTag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-fira);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 1rem;
+}
+
+.title {
+  color: #fff;
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  text-shadow: 4px 4px 0px var(--primary);
+  font-family: var(--font-space-grotesk);
+  line-height: 1;
+}
+
+
+.subtitle {
+  color: var(--on-surface-variant);
+  font-size: 1.1rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.phenomenonCard {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.15s ease;
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-container);
+  border-radius: 0;
+}
+
+.phenomenonCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 4px 4px 0px 0px var(--primary); /* Tactical shadow */
+  border-color: var(--primary);
+}
+
+.phenomenonHeader {
+  padding: 1.5rem;
+  background-color: var(--surface-container-high);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.phenomenonCard:hover .phenomenonHeader {
+  border-bottom-color: var(--primary);
+}
+
+.phenomenonTitle {
+  font-size: 1.25rem;
+  color: var(--secondary);
+  margin-bottom: 0.5rem;
+  font-family: var(--font-space-grotesk);
+}
+
+.phenomenonDesc {
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+  font-family: var(--font-fira); /* Data readout style for description */
+  text-transform: uppercase;
+}
+
+.iframeContainer {
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: 70vh;
+  background-color: var(--surface-container-lowest);
+  position: relative;
+}
+
+.iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}

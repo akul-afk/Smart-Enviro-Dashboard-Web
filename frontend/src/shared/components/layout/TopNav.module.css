@@ -1,0 +1,97 @@
+.header {
+  height: 80px;
+  background-color: var(--surface-container-high);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.searchContainer {
+  position: relative;
+  width: 400px;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary);
+  font-size: 0.875rem;
+  font-family: var(--font-fira);
+  font-weight: 600;
+}
+
+.searchInput {
+  width: 100%;
+  padding-left: 4.5rem;
+  background-color: var(--surface-container-lowest);
+  border-radius: 0;
+  border: 1px solid var(--outline-variant);
+  color: var(--secondary);
+  font-family: var(--font-fira);
+  height: 40px;
+}
+
+.searchInput:focus {
+  background-color: var(--surface-container-lowest);
+  border: 1px solid var(--secondary);
+  box-shadow: 4px 4px 0px 0px var(--surface-container-highest); /* Tactical shadow */
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.actionButton {
+  background: var(--surface-container);
+  padding: 0.5rem 1rem;
+  border-radius: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--outline-variant);
+}
+
+.actionButton:hover {
+  background-color: var(--surface-container-high);
+  border-color: var(--primary);
+}
+
+.icon {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  font-family: var(--font-fira);
+}
+
+.actionButton:hover .icon {
+  color: var(--primary);
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: var(--error);
+  color: var(--on-error);
+  font-size: 0.625rem;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--error-container);
+  font-family: var(--font-fira);
+}
